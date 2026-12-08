@@ -23,3 +23,9 @@
   color: inherit;
   cursor: pointer;
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
