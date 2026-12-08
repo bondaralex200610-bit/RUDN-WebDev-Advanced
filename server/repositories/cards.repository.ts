@@ -38,6 +38,14 @@ export async function deleteCard(id: number): Promise<boolean> {
   return (result.rowCount ?? 0) > 0;
 }
 
+export async function findCardOwnerId(id: number): Promise<number | null> {
+  const result = await pool.query<{ owner_id: number }>(
+    "SELECT owner_id FROM cards WHERE id = $1",
+    [id],
+  );
+  return result.rows[0]?.owner_id ?? null;
+}
+
 export async function markCardDone(id: number, isDone: boolean): Promise<Card | null> {
   const result = await pool.query<CardRow>(
     "UPDATE cards SET is_done = $2 WHERE id = $1 RETURNING id, title, is_done, is_urgent",

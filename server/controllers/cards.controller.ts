@@ -11,7 +11,8 @@ export async function getCards(_req: Request, res: Response) {
 }
 
 export async function createCard(req: Request, res: Response) {
-  res.status(201).json(await cardsService.createCard(req.body.title));
+  const user = res.locals.user as { sub: string };
+  res.status(201).json(await cardsService.createCard(req.body.title, Number(user.sub)));
 }
 
 export async function deleteCard(req: Request, res: Response) {
@@ -20,9 +21,14 @@ export async function deleteCard(req: Request, res: Response) {
     res.status(400).json({ error: "Негодный идентификатор карточки" });
     return;
   }
-  const deleted = await cardsService.deleteCard(id);
-  if (!deleted) {
+  const user = res.locals.user as { sub: string; role: "user" | "moderator" };
+  const result = await cardsService.deleteCard(id, Number(user.sub), user.role);
+  if (result === "not_found") {
     res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+  if (result === "forbidden") {
+    res.status(403).json({ error: "Недостаточно прав" });
     return;
   }
   res.status(204).send();

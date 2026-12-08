@@ -1,19 +1,21 @@
 import type { Card } from "../types/card.ts";
 import * as cardsRepository from "../repositories/cards.repository.ts";
 
-// Temporarily, until authentication: all cards are created by one user.
-const CURRENT_USER_ID = 1;
-
 export async function getCards(hideDone: boolean): Promise<Card[]> {
   return cardsRepository.findCards(hideDone);
 }
 
-export async function createCard(title: string): Promise<Card> {
-  return cardsRepository.createCard(title, CURRENT_USER_ID);
+export async function createCard(title: string, ownerId: number): Promise<Card> {
+  return cardsRepository.createCard(title, ownerId);
 }
 
-export async function deleteCard(id: number): Promise<boolean> {
-  return cardsRepository.deleteCard(id);
+export type DeleteCardResult = "deleted" | "not_found" | "forbidden";
+
+export async function deleteCard(id: number, userId: number, role: "user" | "moderator"): Promise<DeleteCardResult> {
+  const ownerId = await cardsRepository.findCardOwnerId(id);
+  if (ownerId === null) return "not_found";
+  if (role !== "moderator" && ownerId !== userId) return "forbidden";
+  return (await cardsRepository.deleteCard(id)) ? "deleted" : "not_found";
 }
 
 export async function markCardDone(id: number, isDone: boolean): Promise<Card | null> {

@@ -1,8 +1,8 @@
-INSERT INTO users (email)
+INSERT INTO users (email, password_hash, role)
 VALUES
-  ('anna@example.com'),
-  ('boris@example.com'),
-  ('vera@example.com');
+  ('anna@example.com', '$2b$10$54kAlyFlDnwdDkJgOBVRluVcgqUusa2LVONaDt1sIU4ZCnY2I82xS', 'user'),
+  ('boris@example.com', '$2b$10$54kAlyFlDnwdDkJgOBVRluVcgqUusa2LVONaDt1sIU4ZCnY2I82xS', 'moderator'),
+  ('vera@example.com', '$2b$10$54kAlyFlDnwdDkJgOBVRluVcgqUusa2LVONaDt1sIU4ZCnY2I82xS', 'user');
 
 INSERT INTO cards (title, is_done, is_urgent, owner_id)
 VALUES
