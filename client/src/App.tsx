@@ -3,12 +3,14 @@ import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
 import { fetchCards } from "./api/cards";
 import { useQuery } from "@tanstack/react-query";
+import { useBoardFiltersStore } from "./store/boardFilters";
 import styles from "./App.module.css";
 
 function App() {
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
   const { data: cards = [], isLoading } = useQuery({
-    queryKey: ["cards"],
-    queryFn: fetchCards,
+    queryKey: ["cards", hideDone],
+    queryFn: () => fetchCards(hideDone),
   });
 
   return (

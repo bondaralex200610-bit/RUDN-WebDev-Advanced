@@ -2,7 +2,7 @@ import express, { type NextFunction, type Request, type Response } from "express
 import { cardsRouter } from "./routes/cards.routes.ts";
 
 const app = express();
-const port = 3001;
+const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 app.use(express.json());
 app.use("/cards", cardsRouter);
 
