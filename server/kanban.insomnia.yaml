@@ -1,0 +1,46 @@
+type: collection.insomnia.rest/5.0
+name: Канбан
+meta:
+  id: wrk-kanban
+collection:
+  - name: auth
+    children:
+      - name: Register
+        method: POST
+        url: "{{ _.baseUrl }}/auth/register"
+        body:
+          mimeType: application/json
+          text: '{"email":"ivan@example.com","password":"test1234"}'
+      - name: Login Anna
+        method: POST
+        url: "{{ _.baseUrl }}/auth/login"
+        body:
+          mimeType: application/json
+          text: '{"email":"anna@example.com","password":"qwerty123"}'
+      - name: Logout
+        method: POST
+        url: "{{ _.baseUrl }}/auth/logout"
+  - name: cards
+    children:
+      - name: Get cards
+        method: GET
+        url: "{{ _.baseUrl }}/cards"
+      - name: Create card
+        method: POST
+        url: "{{ _.baseUrl }}/cards"
+        body:
+          mimeType: application/json
+          text: '{"title":"Карточка из Insomnia"}'
+      - name: Delete Anna card
+        method: DELETE
+        url: "{{ _.baseUrl }}/cards/1"
+      - name: Delete Boris card
+        method: DELETE
+        url: "{{ _.baseUrl }}/cards/3"
+environments:
+  name: Base Environment
+  meta:
+    id: env-kanban
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:3001
