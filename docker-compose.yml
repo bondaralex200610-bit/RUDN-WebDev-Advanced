@@ -1,0 +1,32 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: kanban
+      POSTGRES_USER: kanban
+      POSTGRES_PASSWORD: kanban
+    ports:
+      - "5433:5432"
+    volumes:
+      - kanban-data:/var/lib/postgresql/data
+
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: postgres://kanban:kanban@database:5432/kanban
+      JWT_SECRET: docker-development-secret-change-me
+      PORT: 3001
+    depends_on:
+      - database
+    ports:
+      - "3001:3001"
+
+  client:
+    build: ./client
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+
+volumes:
+  kanban-data:
